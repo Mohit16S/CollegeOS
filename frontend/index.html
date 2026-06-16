@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Event & Club Management Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient"></div>
+  <div id="loader" class="loader hidden"><span></span><p>Syncing with platform...</p></div>
+
+  <header class="topbar">
+    <button class="icon-btn mobile-only" id="menuBtn" aria-label="Open menu">☰</button>
+    <a class="brand" href="#" data-page="landing">
+      <span class="brand-mark">S</span>
+      <span>SmartCampus</span>
+    </a>
+    <nav class="nav-links" id="topNav">
+      <a href="#" data-page="landing">Home</a>
+      <a href="#" data-page="events">Events</a>
+      <a class="auth-only hidden" href="#" data-page="my-events">My Events</a>
+      <a href="#" data-page="clubs">Clubs</a>
+      <a href="#" data-page="certificates">Certificates</a>
+    </nav>
+    <div class="top-actions">
+      <button class="theme-toggle" id="themeToggle" type="button">Light</button>
+      <button class="ghost auth-only hidden" data-page="dashboard" type="button">Dashboard</button>
+      <button class="ghost guest-only" data-page="login" type="button">Login</button>
+      <button class="primary guest-only" data-page="signup" type="button">Start Now</button>
+      <button class="danger auth-only hidden" id="logoutBtn" type="button">Logout</button>
+    </div>
+  </header>
+
+  <aside class="sidebar hidden" id="sidebar">
+    <div class="side-profile">
+      <div class="avatar" id="sideAvatar">SC</div>
+      <div>
+        <strong id="sideName">Guest</strong>
+        <small id="sideRole">Not signed in</small>
+      </div>
+    </div>
+    <button data-page="dashboard">Dashboard</button>
+    <button data-page="events">Event Management</button>
+    <button data-page="my-events">My Registered Events</button>
+    <button data-page="clubs">Club Management</button>
+    <button data-page="attendance">Attendance</button>
+    <button data-page="certificates">Certificates</button>
+    <button data-page="notifications">Notifications</button>
+    <button data-page="profile">Profile</button>
+    <button class="admin-link" data-page="users">Users</button>
+  </aside>
+
+  <main>
+    <section class="page landing active" id="landing">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Single platform for every campus workflow</span>
+          <h1>Smart Event & Club Management Platform</h1>
+          <p>Digital club operations, event approvals, registrations, QR attendance, certificates, notifications, and analytics in one production-ready SaaS experience.</p>
+          <div class="hero-actions">
+            <button class="primary large" data-page="signup">Launch Campus</button>
+            <button class="glass-btn large" data-page="events">Explore Events</button>
+          </div>
+        </div>
+        <div class="hero-panel glass-card">
+          <div class="panel-head">
+            <span>Live Operations</span>
+            <strong id="healthStatus">Checking API...</strong>
+          </div>
+          <div class="orbit-card">
+            <span class="pulse"></span>
+            <div>
+              <h3>Automation Hub</h3>
+              <p>Approvals, seats, attendance and certificates stay connected to MySQL.</p>
+            </div>
+          </div>
+          <div class="mini-grid">
+            <div><strong id="landingEvents">0</strong><span>Events</span></div>
+            <div><strong id="landingClubs">0</strong><span>Clubs</span></div>
+            <div><strong id="landingCertificates">0</strong><span>Certificates</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="section-head">
+        <h2>Campus Command Center</h2>
+        <p>Every workflow updates the database instantly and reflects across role dashboards.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><span>01</span><h3>Role Based Access</h3><p>Student, Club Head, Faculty and Admin controls with JWT protection.</p></article>
+        <article class="feature-card"><span>02</span><h3>Event Lifecycle</h3><p>Create, approve, register, track seats, mark attendance and issue certificates.</p></article>
+        <article class="feature-card"><span>03</span><h3>MySQL First</h3><p>Users, clubs, registrations, attendance and certificate rows are persisted in normalized tables.</p></article>
+        <article class="feature-card"><span>04</span><h3>Premium Analytics</h3><p>Participation stats, category charts, recent events and alerts for decision makers.</p></article>
+      </div>
+      <div class="testimonial-band">
+        <div><strong>“This feels ready for a real college pilot.”</strong><span>Entrepreneurship Faculty Review</span></div>
+        <div><strong>“No spreadsheets. No paper attendance. No manual certificates.”</strong><span>Campus Operations</span></div>
+      </div>
+    </section>
+
+    <section class="page auth-page" id="login">
+      <form class="auth-card glass-card" id="loginForm">
+        <span class="eyebrow">Welcome back</span>
+        <h2>Login to SmartCampus</h2>
+        <label>Email<input name="email" type="email" required placeholder="student@college.edu"></label>
+        <label>Password<input name="password" type="password" required placeholder="password123"></label>
+        <button class="primary" type="submit">Login</button>
+        <p>New here? <a href="#" data-page="signup">Create an account</a></p>
+      </form>
+    </section>
+
+    <section class="page auth-page" id="signup">
+      <form class="auth-card glass-card" id="signupForm">
+        <span class="eyebrow">Create campus identity</span>
+        <h2>Signup</h2>
+        <div class="form-grid">
+          <label>Name<input name="name" required placeholder="Your name"></label>
+          <label>Email<input name="email" type="email" required placeholder="you@college.edu"></label>
+          <label>Password<input name="password" type="password" required minlength="8" placeholder="Minimum 8 characters"></label>
+          <label>Role<select name="role"><option value="student">Student</option><option value="club_head">Club Head</option><option value="faculty">Faculty Coordinator</option><option value="admin">Admin</option></select></label>
+          <label>Department<input name="department" placeholder="Computer Science"></label>
+          <label>Year<input name="year" placeholder="3rd Year"></label>
+          <label>Phone<input name="phone" placeholder="+91..."></label>
+        </div>
+        <button class="primary" type="submit">Create Account</button>
+      </form>
+    </section>
+
+    <section class="page dashboard-page" id="dashboard">
+      <div class="section-head">
+        <h2 id="dashboardTitle">Dashboard</h2>
+        <p id="dashboardSubtitle">Your campus control room.</p>
+      </div>
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="dashboard-grid">
+        <div class="glass-card">
+          <div class="card-head"><h3>Event Categories</h3><span>Live chart</span></div>
+          <div id="categoryChart" class="bar-chart"></div>
+        </div>
+        <div class="glass-card">
+          <div class="card-head"><h3>Upcoming Events</h3><button class="ghost small" data-page="events">Manage</button></div>
+          <div id="recentEvents" class="timeline"></div>
+        </div>
+        <div class="glass-card wide">
+          <div class="card-head"><h3>Latest Notifications</h3><button class="ghost small" data-page="notifications">Open</button></div>
+          <div id="dashNotifications" class="notification-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="events">
+      <div class="section-head with-actions">
+        <div><h2>Event Management</h2><p>Create, approve, register and track campus events.</p></div>
+        <button class="primary privileged" data-modal="eventModal">Create Event</button>
+      </div>
+      <div class="toolbar">
+        <input id="eventSearch" placeholder="Search events, venues, clubs">
+        <select id="eventStatus"><option value="">All statuses</option><option>approved</option><option>pending</option><option>completed</option><option>rejected</option></select>
+        <button class="ghost" id="refreshEvents">Refresh</button>
+      </div>
+      <div id="eventsGrid" class="event-grid"></div>
+    </section>
+
+    <section class="page" id="clubs">
+      <div class="section-head with-actions">
+        <div><h2>Club Management</h2><p>Build clubs, assign heads and approve members.</p></div>
+        <button class="primary admin-faculty" data-modal="clubModal">Create Club</button>
+      </div>
+      <div id="clubsGrid" class="club-grid"></div>
+      <div class="glass-card table-card">
+        <div class="card-head"><h3>Club Members</h3><select id="memberClubSelect"></select></div>
+        <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Role</th><th>Action</th></tr></thead><tbody id="membersTable"></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="page" id="my-events">
+      <div class="section-head with-actions">
+        <div>
+          <h2>My Registered Events</h2>
+          <p>Your registrations, attendance status and certificates in one student workspace.</p>
+        </div>
+        <button class="ghost" id="refreshMyEvents" type="button">Refresh</button>
+      </div>
+      <div class="student-flow">
+        <div class="glass-card flow-step">
+          <strong>1</strong>
+          <span>Register for an approved event</span>
+        </div>
+        <div class="glass-card flow-step">
+          <strong>2</strong>
+          <span>Mark attendance from this page</span>
+        </div>
+        <div class="glass-card flow-step">
+          <strong>3</strong>
+          <span>Generate and download your PDF certificate</span>
+        </div>
+      </div>
+      <div id="myEventsGrid" class="my-event-grid"></div>
+    </section>
+
+    <section class="page" id="attendance">
+      <div class="section-head"><h2>Attendance Portal</h2><p>Manual and QR attendance stored directly in MySQL.</p></div>
+      <form class="glass-card inline-form" id="attendanceForm">
+        <label>Event<select name="event_id" id="attendanceEvent"></select></label>
+        <label>User ID<input name="user_id" placeholder="Leave blank for yourself"></label>
+        <label>Method<select name="method"><option>manual</option><option>qr</option></select></label>
+        <button class="primary" type="submit">Mark Present</button>
+      </form>
+      <div class="glass-card table-card">
+        <div class="card-head"><h3>Attendance History</h3><span id="attendanceCount">0 records</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Student</th><th>Event</th><th>Club</th><th>Method</th><th>Status</th><th>Marked</th></tr></thead><tbody id="attendanceTable"></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="page" id="certificates">
+      <div class="section-head"><h2>Certificate Portal</h2><p>Generate, preview, download and verify real PDF certificates.</p></div>
+      <form class="glass-card inline-form privileged" id="certificateForm">
+        <label>Event<select name="event_id" id="certificateEvent"></select></label>
+        <label>User ID<input name="user_id" required placeholder="Student user id"></label>
+        <button class="primary" type="submit">Generate PDF</button>
+      </form>
+      <div id="certificatesGrid" class="certificate-grid"></div>
+    </section>
+
+    <section class="page" id="notifications">
+      <div class="section-head"><h2>Notifications</h2><p>Approvals, registrations, attendance and announcement center.</p></div>
+      <form class="glass-card inline-form privileged" id="notificationForm">
+        <label>User ID<input name="user_id" placeholder="Blank broadcasts to all"></label>
+        <label>Title<input name="title" required placeholder="Announcement title"></label>
+        <label>Message<input name="message" required placeholder="Message"></label>
+        <button class="primary" type="submit">Send</button>
+      </form>
+      <div id="notificationsList" class="notification-list"></div>
+    </section>
+
+    <section class="page" id="profile">
+      <div class="section-head"><h2>Profile</h2><p>Keep your student or staff profile current.</p></div>
+      <form class="glass-card profile-card" id="profileForm">
+        <label>Name<input name="name"></label>
+        <label>Department<input name="department"></label>
+        <label>Year<input name="year"></label>
+        <label>Phone<input name="phone"></label>
+        <label>Bio<textarea name="bio" rows="4"></textarea></label>
+        <label>Avatar<input name="avatar" type="file" accept="image/*"></label>
+        <button class="primary" type="submit">Save Profile</button>
+      </form>
+    </section>
+
+    <section class="page" id="users">
+      <div class="section-head"><h2>User Control</h2><p>Admin CRUD for every account.</p></div>
+      <form class="glass-card inline-form" id="userForm">
+        <label>Name<input name="name" required></label>
+        <label>Email<input name="email" type="email" required></label>
+        <label>Role<select name="role"><option value="student">Student</option><option value="club_head">Club Head</option><option value="faculty">Faculty</option><option value="admin">Admin</option></select></label>
+        <button class="primary" type="submit">Create User</button>
+      </form>
+      <div class="glass-card table-card"><div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Department</th><th>Action</th></tr></thead><tbody id="usersTable"></tbody></table></div></div>
+    </section>
+  </main>
+
+  <div class="modal" id="eventModal">
+    <form class="modal-card" id="eventForm">
+      <button class="close" type="button" data-close>×</button>
+      <h2>Create Event</h2>
+      <div class="form-grid">
+        <label>Club<select name="club_id" id="eventClubSelect" required></select></label>
+        <label>Title<input name="title" required></label>
+        <label>Category<input name="category" required placeholder="Tech, Culture, Sports"></label>
+        <label>Venue<input name="venue" required></label>
+        <label>Date<input name="event_date" type="date" required></label>
+        <label>Start<input name="start_time" type="time" required></label>
+        <label>End<input name="end_time" type="time" required></label>
+        <label>Seats<input name="max_participants" type="number" min="1" required></label>
+        <label>Organizer<input name="organizer_name"></label>
+        <label>Organizer Email<input name="organizer_email" type="email"></label>
+        <label class="span-2">Description<textarea name="description" required rows="4"></textarea></label>
+        <label class="span-2">Banner<input name="banner" type="file" accept="image/*"></label>
+      </div>
+      <button class="primary" type="submit">Submit For Approval</button>
+    </form>
+  </div>
+
+  <div class="modal" id="clubModal">
+    <form class="modal-card" id="clubForm">
+      <button class="close" type="button" data-close>×</button>
+      <h2>Create Club</h2>
+      <label>Name<input name="name" required></label>
+      <label>Description<textarea name="description" required rows="4"></textarea></label>
+      <label>Faculty Coordinator ID<input name="faculty_coordinator_id" placeholder="Optional"></label>
+      <label>Logo<input name="logo" type="file" accept="image/*"></label>
+      <button class="primary" type="submit">Create Club</button>
+    </form>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
